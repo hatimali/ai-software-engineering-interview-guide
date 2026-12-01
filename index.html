@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Guide of AI Software Engineering</title>
+<meta name="description" content="A practical guide for software engineers on how to prepare for and perform in technical interviews in the age of AI: AI-assisted coding rounds, code review, AI system design, evals, and the best resources.">
+<link rel="canonical" href="https://hatimali.github.io/ai-software-engineering-interview-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Interview Guide of AI Software Engineering">
+<meta property="og:description" content="How to prepare for and give a technical interview in the age of AI: formats, playbooks, a 4-week plan and the best resources.">
+<meta property="og:url" content="https://hatimali.github.io/ai-software-engineering-interview-guide/">
+<meta property="og:image" content="https://hatimali.github.io/ai-software-engineering-interview-guide/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1f;--muted:#5b5f66;--accent:#0b5fff;--card:#ffffff;--line:#e4e1da;--code:#f1efe9}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--fg:#ececec;--muted:#9aa0a8;--accent:#6ea0ff;--card:#1a1c20;--line:#2b2e34;--code:#202329}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 Georgia,"Iowan Old Style",serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+header{padding:56px 0 24px;border-bottom:1px solid var(--line)}
+header .kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(30px,6vw,46px)/1.15 system-ui,sans-serif;margin:12px 0}
+.meta{font:14px system-ui,sans-serif;color:var(--muted)}
+h2{font:700 27px/1.3 system-ui,sans-serif;margin:52px 0 8px}
+h3{font:700 20px/1.3 system-ui,sans-serif;margin:30px 0 4px}
+p,li{margin:.7em 0}
+a{color:var(--accent)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 22px;font:15px/1.6 system-ui,sans-serif}
+.toc ol{margin:6px 0;padding-left:20px}
+.box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:4px 20px;margin:22px 0}
+table{width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;margin:16px 0}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+.share{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:8px;background:#0a66c2;color:#fff;text-decoration:none;font:600 14px system-ui,sans-serif}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font:14px system-ui,sans-serif;color:var(--muted)}
+.check li{list-style:none;margin-left:-20px}
+.check li::before{content:"☐ ";}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Career · AI Engineering · Interviews</div>
+  <h1>Interview Guide of AI Software Engineering</h1>
+  <div class="meta">How to prepare for and give a technical interview in the age of AI · Updated December 1, 2026</div>
+  <a class="share" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhatimali.github.io%2Fai-software-engineering-interview-guide%2F" target="_blank" rel="noopener">Share on LinkedIn</a>
+</header>
+
+<h2>The short version</h2>
+<div class="box">
+<p><strong>The interview has moved from "can you produce code?" to "can you direct, judge and explain code, with or without AI?"</strong> Candidates are now evaluated on four things: clear communication, solid fundamentals (especially reading and reviewing code), product judgment, and the ability to use AI tools deliberately instead of blindly.</p>
+<p>Prepare on two tracks: keep your no-AI fundamentals sharp, because many rounds still ban AI, and practice a disciplined AI-assisted workflow for the rounds that allow it. If you target AI engineer roles, add RAG, agents, evals, security, and cost/latency design to your toolkit.</p>
+</div>
+
+<div class="toc"><strong>Contents</strong>
+<ol>
+<li><a href="#landscape">What has changed</a></li>
+<li><a href="#formats">The interview formats you will meet</a></li>
+<li><a href="#ai-round">Playbook: the AI-assisted coding round</a></li>
+<li><a href="#review">Playbook: code comprehension and review</a></li>
+<li><a href="#comm">Playbook: written communication and product thinking</a></li>
+<li><a href="#aieng">AI engineering knowledge checklist</a></li>
+<li><a href="#questions">Practice questions</a></li>
+<li><a href="#plan">A 4-week preparation plan</a></li>
+<li><a href="#day">Interview-day checklist and ethics</a></li>
+<li><a href="#resources">Best resources</a></li>
+<li><a href="#refs">References</a></li>
+</ol></div>
+
+<h2 id="landscape">1. What has changed</h2>
+<p>AI changed how engineers write and review code, plan work, write specs, and communicate, and interviews are following. An engineering manager who has run 50+ interviews described redesigning his loop around three signals: clear communication, a solid software background (especially code review), and product thinking <a href="#r1">[1]</a>.</p>
+<p>The large companies are moving too:</p>
+<ul>
+<li><strong>Meta</strong> began piloting an AI-enabled coding interview in October 2025. It replaces one of the two onsite coding rounds with a 60-minute session in a CoderPad environment with a built-in AI assistant <a href="#r2">[2]</a>. Instead of two unrelated puzzles, you work through one extended problem in multiple phases <a href="#r3">[3]</a>.</li>
+<li><strong>Google</strong> announced in May 2026 a "human-led, AI-assisted" pilot using Gemini in a code-comprehension round, initially for junior and mid-level US roles on select teams, while data-structure and algorithm rounds stay AI-free <a href="#r4">[4]</a>.</li>
+<li><strong>Canva, LinkedIn and Microsoft</strong> (in AI-focused orgs) are experimenting with similar formats <a href="#r5">[5]</a>.</li>
+</ul>
+<p>Two cautions. First, rollouts are pilots, so you may or may not get one. Second, rules differ even inside one company: Meta's own candidate guide, as quoted by GreatFrontEnd, asks candidates not to use unauthorized outside assistance and to confirm allowed tools with the recruiter <a href="#r6">[6]</a>. <strong>Always ask, at the start of every round, whether AI is allowed.</strong></p>
+<p>Finally, a widely repeated stat deserves care: one DEV Community write-up claims 91% of engineers already use AI tools at work <a href="#r7">[7]</a>. Treat it as directional, since it is a secondary source.</p>
+
+<h2 id="formats">2. The interview formats you will meet</h2>
+<table>
+<tr><th>Format</th><th>AI allowed?</th><th>What is really tested</th><th>How to prepare</th></tr>
+<tr><td>Classic DS&amp;A coding</td><td>Usually no</td><td>Problem decomposition, complexity, clean code under time pressure</td><td>Keep 2–3 problems a week; talk out loud</td></tr>
+<tr><td>AI-assisted coding</td><td>Yes, often a built-in assistant</td><td>Problem solving, verification, adaptability, explaining decisions</td><td>Practice a full 60-minute run in an AI-enabled sandbox</td></tr>
+<tr><td>Code comprehension / review</td><td>Sometimes</td><td>Reading unfamiliar code fast, spotting defects, judging quality</td><td>Review real open-source PRs; review AI output critically</td></tr>
+<tr><td>Written communication exercise</td><td>No</td><td>Summarizing a technical problem and its tradeoffs in minutes</td><td>Daily 5-minute read-and-summarize drills</td></tr>
+<tr><td>Product thinking + build</td><td>Yes</td><td>Turning a vague idea into a spec, prompting quality, speed and quality of result</td><td>Practice spec-first prompting</td></tr>
+<tr><td>System design / AI system design</td><td>No</td><td>Tradeoffs, reliability, cost, latency, evals, safety</td><td>Design RAG and agent systems end to end</td></tr>
+<tr><td>Behavioral</td><td>No</td><td>Ownership in ambiguity, influence, judgment on AI risk</td><td>Prepare 5 stories with measurable outcomes</td></tr>
+</table>
+
+<h2 id="ai-round">3. Playbook: the AI-assisted coding round</h2>
+<p>Interviewers in these rounds are generally looking at how you collaborate with the tool: your problem solving, your ability to explain and justify decisions, how you adapt when the problem expands, and how well you guide and correct AI output <a href="#r8">[8]</a>. Using AI is not the skill. <em>Supervising</em> it is.</p>
+
+<h3>Rules that separate strong from weak candidates</h3>
+<ol>
+<li><strong>Think first, prompt second.</strong> Restate the problem, clarify requirements, and outline your approach before opening the assistant. Hello Interview's advice is simple: say what you are about to do before you prompt, read the output aloud, and call out anything that looks off <a href="#r9">[9]</a>.</li>
+<li><strong>Give the AI narrow, well-specified tasks.</strong> Ask for skeleton code, boilerplate, test cases and edge cases. Keep design decisions and the core logic yours.</li>
+<li><strong>Never paste and run blind.</strong> Read every line. Trace it against an example. Assume the first answer has a subtle bug.</li>
+<li><strong>Test as you go.</strong> Write or generate tests, run them, and let failures drive the next step.</li>
+<li><strong>Narrate your judgment.</strong> "This is plausible, but it ignores the empty-input case, so I am going to fix that" is exactly the signal interviewers want.</li>
+<li><strong>Expect the problem to grow.</strong> Multi-phase formats add requirements and ask you to debug or extend. Keep your code modular so you can change it quickly.</li>
+<li><strong>Be ready to work without it.</strong> Some interviewers disable AI in certain phases, such as bug fixing, and others leave it open, so ask each time <a href="#r6">[6]</a>.</li>
+</ol>
+
+<h3>A prompt pattern that works</h3>
+<p><code>Context</code> → <code>Task</code> → <code>Constraints</code> → <code>Output format</code>. Example: "We are building a rate limiter in Python. Write a token-bucket class with <code>allow(key, now)</code>. No external libraries, O(1) per call. Return only the class and three edge-case tests."</p>
+
+<h2 id="review">4. Playbook: code comprehension and review</h2>
+<p>Because so much code is now written by AI, reviewing it carefully matters: it is the foundation for future work by humans and agents alike <a href="#r1">[1]</a>. In some interviews, the reviewer has deliberately made parts of a project poor to see whether you notice and can explain why it matters.</p>
+<p>Use a repeatable review order:</p>
+<ol>
+<li><strong>Orient (2 min):</strong> entry points, data flow, what the code is trying to do.</li>
+<li><strong>Correctness:</strong> edge cases, off-by-one errors, null handling, concurrency, error paths.</li>
+<li><strong>Security:</strong> input validation, injection, secrets, authorization.</li>
+<li><strong>Design:</strong> naming, coupling, duplication, testability, API shape.</li>
+<li><strong>Operations:</strong> logging, performance, failure modes.</li>
+<li><strong>Prioritize aloud:</strong> separate "must fix" from "nice to have" and say why.</li>
+</ol>
+
+<h2 id="comm">5. Playbook: written communication and product thinking</h2>
+<h3>The text exercise</h3>
+<p>One format gives you a short text about a technical problem with two possible solutions, five minutes to read, then three questions: what is the problem, what are the solutions and their tradeoffs, and what do you think? <a href="#r1">[1]</a> Practice with design docs and RFCs. Always answer in this shape: <strong>problem → options and tradeoffs → recommendation with a reason</strong>.</p>
+<h3>The vague product idea</h3>
+<p>You may be handed a deliberately fuzzy idea and asked to build it with AI. Interviewers watch whether you think it through, judge it, and ask for missing information; they also watch how you prompt, how fast you progress, and the quality of what you ship <a href="#r1">[1]</a>. Turn the idea into a short spec before building: users, core job, scope for the next hour, what is explicitly out, and how you will know it works.</p>
+
+<h2 id="aieng">6. AI engineering knowledge checklist</h2>
+<p>If you apply for AI engineer, applied AI, or LLM roles, the loop is software engineering with AI systems layered on top. One playbook summarizes six tested areas: ML/LLM fundamentals, applied ML, LLM/RAG engineering, coding, AI system design, and behavioral <a href="#r10">[10]</a>. Candidate-reported loops include take-homes where you build a RAG pipeline or an agent <a href="#r10">[10]</a>.</p>
+<ul class="check">
+<li><strong>LLM fundamentals:</strong> tokens, context windows, embeddings, attention at a high level, sampling, where models fail.</li>
+<li><strong>RAG end to end:</strong> chunking and overlap, retrieval (hybrid, reranking), grounding, citations, and how to debug a wrong answer when the right document exists.</li>
+<li><strong>Prompting as engineering:</strong> versioned prompts, structured outputs, few-shot examples, prompt regression tests.</li>
+<li><strong>Workflows vs agents:</strong> Anthropic distinguishes workflows (predefined code paths) from agents (the model directs its own process) and advises starting with the simplest solution, adding complexity only when it clearly helps <a href="#r11">[11]</a>. Be able to justify why a task does not need an agent.</li>
+<li><strong>Tool design:</strong> clear tool definitions, error messages the model can act on, and permission boundaries.</li>
+<li><strong>Evals:</strong> error analysis on real traces, golden datasets, unit-test-style checks, LLM-as-judge and its biases, offline vs online evaluation <a href="#r12">[12]</a>. Husain notes the pass rate is a product decision, not a demand for 100% <a href="#r13">[13]</a>.</li>
+<li><strong>Security:</strong> OWASP's 2026 LLM Top 10 keeps prompt injection at #1 and sensitive information disclosure at #2, with excessive agency rising <a href="#r14">[14]</a>. Know least privilege for tools and why "a rule in a prompt is not a control."</li>
+<li><strong>Cost, latency, reliability:</strong> caching, batching, model routing, streaming, fallbacks, rate limits, observability.</li>
+<li><strong>Your own projects:</strong> for each, prepare one reason behind every major choice and one alternative you rejected <a href="#r15">[15]</a>.</li>
+</ul>
+
+<h2 id="questions">7. Practice questions</h2>
+<p>Recurring prompts from candidate-reported 2026 loops include: designing an inference batching system for a single GPU where users wait synchronously, designing an insurance-claims agent using RAG while controlling token cost, and explaining how RAG works <a href="#r16">[16]</a>. Add these:</p>
+<ol>
+<li>A RAG answer is wrong even though the correct document exists. How do you debug it?</li>
+<li>How would you build an eval set and decide a change is safe to ship?</li>
+<li>How would you evaluate an agent beyond checking its final answer?</li>
+<li>Why RAG instead of fine-tuning? How do you choose chunk size?</li>
+<li>Design a customer-support agent with guardrails and a human fallback.</li>
+<li>How would you reduce LLM latency and cost at scale?</li>
+<li>How do you defend an agent that reads untrusted web content from prompt injection?</li>
+<li>Review this AI-generated pull request. What do you check before merging?</li>
+</ol>
+
+<h2 id="plan">8. A 4-week preparation plan</h2>
+<table>
+<tr><th>Week</th><th>Focus</th><th>Output</th></tr>
+<tr><td>1</td><td>Fundamentals without AI: 2–3 DS&amp;A problems, 2 code reviews of real PRs, 5-minute written summary drills</td><td>A log of mistakes and patterns</td></tr>
+<tr><td>2</td><td>AI-assisted practice: one full 60-minute run in an AI-enabled sandbox; refine prompt pattern; practice narrating</td><td>A personal checklist for verifying AI output</td></tr>
+<tr><td>3</td><td>AI engineering: build a small RAG app with an eval set; read the agents guide; study OWASP LLM Top 10</td><td>A project you can defend in 10 minutes</td></tr>
+<tr><td>4</td><td>System design and mocks: two AI system designs, two full mock interviews, behavioral stories</td><td>Five polished stories and two design templates</td></tr>
+</table>
+
+<h2 id="day">9. Interview-day checklist and ethics</h2>
+<ul class="check">
+<li>Ask the recruiter beforehand which tools are allowed and how the environment works.</li>
+<li>At the start of each round, confirm whether AI is permitted.</li>
+<li>Clarify the problem and state your plan before typing.</li>
+<li>Verify everything AI produces; say what you checked.</li>
+<li>Keep talking: the reasoning is the product.</li>
+<li>Leave time to test and summarize tradeoffs.</li>
+</ul>
+<p><strong>Ethics.</strong> Use only the tools the interviewer has approved. Secret AI assistants that feed answers during interviews are exactly what interviewers are trying to catch, and some now simply tell candidates to use whatever tool they want to remove the incentive to hide it <a href="#r17">[17]</a>. Transparency is both the right thing and the winning strategy.</p>
+
+<h2 id="resources">10. Best resources</h2>
+<h3>AI-assisted coding interviews</h3>
+<ul>
+<li><a href="https://www.hellointerview.com/learn/ai-coding">Hello Interview: AI coding interview guide</a> and <a href="https://www.hellointerview.com/blog/meta-ai-enabled-coding">Meta AI-enabled coding</a></li>
+<li><a href="https://interviewing.io/blog/how-to-use-ai-in-meta-s-ai-assisted-coding-interview-with-real-prompts-and-examples">interviewing.io: using AI in Meta's AI-assisted interview</a></li>
+<li><a href="https://www.tryexponent.com/blog/google-ai-coding-interview">Exponent: Google's AI-assisted coding interview</a></li>
+<li><a href="https://igotanoffer.com/en/advice/ai-assisted-coding-interview">IGotAnOffer: AI-assisted coding interviews</a></li>
+<li><a href="https://www.greatfrontend.com/blog/ai-assisted-coding-interviews-for-frontend-developers">GreatFrontEnd: AI-assisted interviews for frontend developers</a></li>
+<li><a href="https://dev.to/truongpx396/vibe-coding-interview-guide-ace-ai-assisted-coding-assessments-1gbh">DEV: Vibe coding interview guide</a></li>
+</ul>
+<h3>AI engineer interview prep</h3>
+<ul>
+<li><a href="https://dev.to/truongpx396/the-ai-engineer-interview-playbook-45pb">DEV: The AI Engineer Interview Playbook</a></li>
+<li><a href="https://careerservices.upenn.edu/blog/2026/06/25/45-ai-engineer-interview-questions-answers-2026-guide/">Exponent: 45+ AI engineer interview questions</a></li>
+<li><a href="https://www.datacamp.com/blog/ai-engineer-interview-questions">DataCamp: AI engineer interview questions</a></li>
+<li><a href="https://leanpub.com/aiengineer-interviewbook">Leanpub: AI Engineer Interview Book</a></li>
+</ul>
+<h3>Foundations worth reading in full</h3>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a> and the <a href="https://github.com/anthropics/anthropic-cookbook/tree/main/patterns/agents">agent patterns cookbook</a></li>
+<li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/">Chip Huyen: AI Engineering (O'Reilly)</a> and its <a href="https://github.com/chiphuyen/aie-book">GitHub repo</a></li>
+<li><a href="https://hamel.dev/blog/posts/evals/">Hamel Husain: Your AI Product Needs Evals</a></li>
+<li><a href="https://www.lennysnewsletter.com/p/building-eval-systems-that-improve">Husain and Shankar: Building eval systems that improve your AI product</a></li>
+<li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a> documentation</li>
+<li><a href="https://www.csoonline.com/article/3698533/owasp-lists-10-most-critical-large-language-model-vulnerabilities.html">CSO Online: OWASP LLM Top 10 overview</a> and <a href="https://cloudsecurityalliance.org/articles/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters">CSA: what changed in 2026</a></li>
+</ul>
+<h3>Perspective</h3>
+<ul>
+<li><a href="https://yankang.li/posts/2026-11-08">Yankang Li: Interviewing in the Age of AI</a> (the post that inspired this guide)</li>
+<li><a href="https://leaddev.com/hiring/think-the-technical-interview-is-dead-think-again">LeadDev: Think the technical interview is dead? Think again</a></li>
+<li><a href="https://spectrum.ieee.org/technical-interview-ai-arms-race">IEEE Spectrum: the technical interview AI arms race</a></li>
+</ul>
+
+<h2 id="refs">11. References</h2>
+<ol style="font:14px/1.6 system-ui,sans-serif">
+<li id="r1">Yankang Li, "Interviewing in the Age of AI," Nov 8, 2026. https://yankang.li/posts/2026-11-08</li>
+<li id="r2">interviewing.io, "How to use AI in Meta's AI-assisted coding interview." https://interviewing.io/blog/how-to-use-ai-in-meta-s-ai-assisted-coding-interview-with-real-prompts-and-examples</li>
+<li id="r3">Hello Interview, "Meta's AI-Enabled Coding Interview: How to Prepare." https://www.hellointerview.com/blog/meta-ai-enabled-coding</li>
+<li id="r4">DEV Community (Truong Phung), "Vibe Coding Interview Guide." https://dev.to/truongpx396/vibe-coding-interview-guide-ace-ai-assisted-coding-assessments-1gbh; see also Exponent, "Google's AI-Assisted Coding Interview (2026 Guide)." https://www.tryexponent.com/blog/google-ai-coding-interview</li>
+<li id="r5">IGotAnOffer, "AI-assisted coding interviews." https://igotanoffer.com/en/advice/ai-assisted-coding-interview</li>
+<li id="r6">GreatFrontEnd, "AI-Assisted Coding Interviews: What to Expect and How to Prepare." https://www.greatfrontend.com/blog/ai-assisted-coding-interviews-for-frontend-developers</li>
+<li id="r7">DEV Community (Vinit Shahdeo), "AI Coding Interviews in 2026." https://dev.to/vinitshahdeo/ai-coding-interviews-in-2026-what-no-one-tells-you-before-you-walk-in-174d</li>
+<li id="r8">IGotAnOffer, as above (evaluation criteria from a Meta EM and a Microsoft principal EM).</li>
+<li id="r9">Hello Interview, "AI coding" introduction. https://www.hellointerview.com/learn/ai-coding/overview/introduction</li>
+<li id="r10">DEV Community, "The AI Engineer Interview Playbook." https://dev.to/truongpx396/the-ai-engineer-interview-playbook-45pb</li>
+<li id="r11">Anthropic Engineering, "Building effective agents." https://www.anthropic.com/engineering/building-effective-agents</li>
+<li id="r12">Hamel Husain, "Your AI Product Needs Evals," Mar 29, 2024. https://hamel.dev/blog/posts/evals/</li>
+<li id="r13">Simon Willison's weblog on the same post. https://simonwillison.net/2024/Mar/31/your-ai-product-needs-evals/</li>
+<li id="r14">Cloud Security Alliance (Aembit), "The OWASP Top 10 for LLM Applications (2026)," Oct 21, 2026. https://cloudsecurityalliance.org/articles/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters</li>
+<li id="r15">Level Up Coding, "The AI Engineer Interview Guide I Wish I Had." https://levelup.gitconnected.com/the-ai-engineer-interview-guide-i-wish-i-had-fca327c7e212</li>
+<li id="r16">Exponent, "45+ AI Engineer Interview Questions &amp; Answers (2026 Guide)." Mirror: https://careerservices.upenn.edu/blog/2026/06/25/45-ai-engineer-interview-questions-answers-2026-guide/</li>
+<li id="r17">LeadDev, "Think the technical interview is dead? Think again," May 2026. https://leaddev.com/hiring/think-the-technical-interview-is-dead-think-again</li>
+</ol>
+
+<footer>
+Published by <a href="https://github.com/hatimali">hatimali</a>. Interview formats are changing quickly and many are pilots, so verify current rules with your recruiter. Last reviewed December 1, 2026.
+</footer>
+</div>
+</body>
+</html>
